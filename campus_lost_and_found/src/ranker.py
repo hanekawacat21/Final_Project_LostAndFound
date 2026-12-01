@@ -1,6 +1,7 @@
+
 """Stage 2: feature-weighted Jaccard ranking for lost-and-found reports.
 
-Module 5 from the DS 170 Symbolic-Lexical Campus Lost and Found Matcher
+Module 5 from the Symbolic-Lexical Campus Lost and Found Matcher
 specification. This module accepts ProcessedReport objects from Module 4.
 """
 
@@ -11,24 +12,21 @@ from .models import Fact, ProcessedReport
 
 
 def get_feature_weight(fact: Fact, uniform: bool = False) -> float:
-    """Return the specification's feature weight for a (predicate, value) fact.
-
-    concept -> 3.0
-    subtype/material/color/brand/zone -> 2.0
-    token -> 1.0
-    uniform=True -> 1.0 for every fact
-
-    The PDF does not define a weight for other predicate names; they are
-    conservatively treated like tokens (weight 1.0).
-    """
+    """Return the weight assigned to a feature according to its predicate."""
     if uniform:
         return 1.0
 
     predicate = fact[0]
+
+    # Concepts receive the highest weight due to their semantic importance.
     if predicate == "concept":
         return 3.0
+
+    # Descriptive attributes and location receive intermediate weights.
     if predicate in {"subtype", "material", "color", "brand", "zone"}:
         return 2.0
+
+    # Tokens and unspecified predicates receive the default weight.
     return 1.0
 
 
@@ -37,17 +35,19 @@ def weighted_jaccard(
     facts_b: Set[Fact],
     uniform: bool = False,
 ) -> float:
-    """Compute sum(weights in intersection) / sum(weights in union).
-
-    Returns 0.0 for two empty sets, as explicitly required by the PDF.
-    """
+    """Calculate the weighted Jaccard similarity between two fact sets."""
     union = facts_a | facts_b
+
+    # Define similarity as zero when both fact sets are empty.
     if not union:
         return 0.0
 
     intersection = facts_a & facts_b
+
+    # Sum the weights of shared facts and all distinct facts.
     numerator = sum(get_feature_weight(fact, uniform) for fact in intersection)
     denominator = sum(get_feature_weight(fact, uniform) for fact in union)
+
     return numerator / denominator
 
 
@@ -57,18 +57,28 @@ def rank_candidates(
     use_pruning: bool = True,
     uniform_weights: bool = False,
 ) -> List[Tuple[str, float]]:
-    """Score candidates; return (found_id, score) sorted by score then ID.
+    """Rank found reports by similarity to a lost report.
 
-    With pruning on, incompatible candidates are omitted entirely.
-    Score-zero candidates are retained, since the PDF specifies sorting all
-    surviving candidates; Module 6 decides whether a result counts as a hit.
+    Returns a list of (found_id, score) tuples in descending score order.
+    Ties are resolved by found report ID.
     """
     rankings: List[Tuple[str, float]] = []
 
     for found in found_pool:
+        # Exclude candidates that violate the hard compatibility constraints.
         if use_pruning and not is_compatible(lost, found):
             continue
-        score = weighted_jaccard(lost.facts, found.facts, uniform=uniform_weights)
+
+        # Calculate similarity using the selected feature-weighting scheme.
+        score = weighted_jaccard(
+            lost.facts,
+            found.facts,
+            uniform=uniform_weights,
+        )
+
+        # Retain all compatible candidates, including those with zero scores.
         rankings.append((found.report.id, score))
 
+    # Sort by descending similarity, then by report ID for deterministic results.
     return sorted(rankings, key=lambda candidate: (-candidate[1], candidate[0]))
+
