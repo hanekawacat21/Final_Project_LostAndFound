@@ -131,5 +131,5 @@ The full system correctly ranked 10 out of 12 labeled matches first. It performe
 - Carl Cyrill Malupangue
 - Kyle Schel Bardoquillo
 
-**Course:** DS175: Introduction to Artificial Intelligence  
+**Course:** DS170: Introduction to Artificial Intelligence  
 **University:** University of the Philippines Mindanao
