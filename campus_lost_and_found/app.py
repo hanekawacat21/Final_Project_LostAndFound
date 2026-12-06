@@ -42,7 +42,7 @@ if "flash" in st.session_state:               # message that survives a rerun
     st.success(st.session_state.pop("flash"))
 
 
-# ------------------------------------------------------------ helpers
+# helpers
 def nice(value: str) -> str:
     """'unknown' reads as 'Not sure'; 'csm_building' reads as 'csm building'."""
     # this is only for what people see, the database keeps the raw values
@@ -71,7 +71,7 @@ def matches_on(mine, other) -> str:
     return ", ".join(parts) or "similar wording"
 
 
-# ----------------------------------------------------------- page: find
+#  page: find
 def page_find() -> None:
     st.header("Find my item")
     st.write("Describe what you lost. We'll show the closest items that have been turned in.")
@@ -129,7 +129,7 @@ def page_find() -> None:
     st.caption("Bring a photo or a detail only the owner would know when you go to claim it.")
 
 
-# ------------------------------------------------------------- page: log
+# page: log
 def page_log() -> None:
     st.header("Log an item")
     st.caption("For staff: record an item that was reported lost or handed in as found.")
@@ -179,7 +179,7 @@ def page_log() -> None:
         st.caption("New types have no rules yet, so they match by shared words only.")
 
 
-# ----------------------------------------------------------- page: browse
+#  page: browse
 def page_browse() -> None:
     st.header("Browse")
     st.caption("Tick the box to check an item off. Returned items stop showing up in "
@@ -230,7 +230,7 @@ def page_browse() -> None:
             st.rerun()
 
 
-# --------------------------------------------------------------- sidebar
+#  sidebar
 st.sidebar.title("Campus Lost & Found")
 # the sidebar picks the page, then we call that page's function
 page = st.sidebar.radio("Menu", ["Find my item", "Log an item", "Browse"], key="page")
