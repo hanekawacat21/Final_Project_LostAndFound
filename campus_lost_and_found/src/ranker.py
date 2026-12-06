@@ -1,8 +1,7 @@
-
 """Stage 2: feature-weighted Jaccard ranking for lost-and-found reports.
 
-Module 5 from the Symbolic-Lexical Campus Lost and Found Matcher
-specification. This module accepts ProcessedReport objects from Module 4.
+Module 5 from our Symbolic-Lexical Campus Lost and Found Matcher
+specification. This module accepts Processed Report objects from Module 4.
 """
 
 from typing import List, Set, Tuple
