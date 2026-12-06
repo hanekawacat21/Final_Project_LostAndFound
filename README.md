@@ -2,6 +2,8 @@
 
 A prototype system that matches lost-item reports with found-item reports using text preprocessing, knowledge representation, rule-based inference, compatibility filtering, and weighted Jaccard similarity.
 
+Live site: https://bardoquillomalupangue170.streamlit.app
+
 ## Project Overview
 
 This project aims to help identify possible matches between lost and found items on campus. Since users may describe the same item using different words or details, the system uses symbolic reasoning and text similarity to rank potential matches.
