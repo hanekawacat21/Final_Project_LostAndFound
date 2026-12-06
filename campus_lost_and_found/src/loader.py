@@ -1,4 +1,3 @@
-
 """Data ingestion utilities for the Campus Lost and Found Matcher.
 
 """
