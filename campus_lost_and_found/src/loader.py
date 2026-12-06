@@ -1,7 +1,6 @@
 
 """Data ingestion utilities for the Campus Lost and Found Matcher.
 
-Place this file at src/loader.py alongside src/models.py.
 """
 
 import csv
