@@ -1,7 +1,6 @@
-
 """Stage 1: symbolic inference for the Lost and Found Matcher.
 
-Implements the three contracts in the project's Module 4 specification:
+Implements the three contracts in our Module 4 specification:
 1. initialize_working_memory
 2. forward_chain
 3. is_compatible
