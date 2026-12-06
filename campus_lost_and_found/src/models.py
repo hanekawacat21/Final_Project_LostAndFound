@@ -1,4 +1,4 @@
-# DS 170 Final Project
+# models
 
 from typing import Tuple, Set, List
 import datetime
